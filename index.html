@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mohanthi's Kaumudi Global School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0a1628;
+      --gold: #e6a817;
+      --gold-light: #f5c842;
+      --cream: #fdf8ef;
+      --teal: #1a6b72;
+      --teal-light: #22909a;
+      --white: #ffffff;
+      --text-dark: #0d1b2a;
+      --text-muted: #5a6a7a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 48px;
+      background: rgba(10, 22, 40, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-emblem {
+      width: 44px; height: 44px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .nav-logo span {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      color: var(--white);
+      letter-spacing: 0.05em;
+      line-height: 1.3;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.75);
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 100px 24px 60px;
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(230,168,23,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(26,107,114,0.18) 0%, transparent 55%);
+    }
+
+    .hero-rings {
+      position: absolute;
+      inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(230,168,23,0.12);
+      animation: pulse-ring 6s ease-in-out infinite;
+    }
+    .ring:nth-child(1) { width: 400px; height: 400px; animation-delay: 0s; }
+    .ring:nth-child(2) { width: 600px; height: 600px; animation-delay: 1s; }
+    .ring:nth-child(3) { width: 800px; height: 800px; animation-delay: 2s; }
+
+    @keyframes pulse-ring {
+      0%, 100% { opacity: 0.4; transform: scale(1); }
+      50% { opacity: 0.1; transform: scale(1.05); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(230,168,23,0.15);
+      border: 1px solid rgba(230,168,23,0.4);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 12px;
+      animation: fadeUp 0.8s 0.2s ease forwards;
+      opacity: 0;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(16px, 2.5vw, 22px);
+      color: var(--teal-light);
+      font-style: italic;
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s 0.35s ease forwards;
+      opacity: 0;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.6);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+      animation: fadeUp 0.8s 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.65s ease forwards;
+      opacity: 0;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(230,168,23,0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.3);
+      transition: all 0.3s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== STATS STRIP ===== */
+    .stats-strip {
+      background: var(--gold);
+      padding: 24px 48px;
+      display: flex;
+      justify-content: center;
+      gap: 64px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(10,22,40,0.65);
+      margin-top: 4px;
+    }
+
+    /* ===== SECTION ===== */
+    section {
+      padding: 96px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 540px;
+      line-height: 1.8;
+      margin-bottom: 56px;
+    }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-visual {
+      background: var(--navy);
+      border-radius: 20px;
+      padding: 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-visual::before {
+      content: '';
+      position: absolute;
+      top: -50px; right: -50px;
+      width: 200px; height: 200px;
+      background: rgba(230,168,23,0.12);
+      border-radius: 50%;
+    }
+
+    .about-icon {
+      font-size: 72px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .about-visual h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .about-visual p {
+      color: rgba(255,255,255,0.65);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .values-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .value-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .value-icon {
+      width: 44px; height: 44px;
+      background: rgba(26,107,114,0.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .value-item h4 {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .value-item p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ===== PROGRAMMES ===== */
+    .programmes-bg {
+      background: var(--navy);
+      margin: 0;
+      padding: 96px 0;
+    }
+
+    .programmes-bg section {
+      padding: 0 48px;
+    }
+
+    .programmes-bg .section-tag { color: var(--gold); }
+    .programmes-bg .section-title { color: var(--white); }
+    .programmes-bg .section-desc { color: rgba(255,255,255,0.55); }
+
+    .programme-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .programme-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 32px 24px;
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .programme-card:hover {
+      background: rgba(230,168,23,0.08);
+      border-color: rgba(230,168,23,0.35);
+      transform: translateY(-4px);
+    }
+
+    .prog-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .programme-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .programme-card p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+
+    .prog-badge {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(230,168,23,0.12);
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    /* ===== FEATURES ===== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 32px;
+    }
+
+    .feature-card {
+      text-align: center;
+      padding: 40px 24px;
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(10,22,40,0.07);
+      transition: all 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(10,22,40,0.12);
+    }
+
+    .feature-emoji { font-size: 40px; margin-bottom: 16px; display: block; }
+
+    .feature-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ===== TESTIMONIAL ===== */
+    .testimonial-section {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
+      margin: 0; padding: 96px 0;
+    }
+
+    .testimonial-section section {
+      padding: 0 48px;
+      text-align: center;
+    }
+
+    .testimonial-section .section-title { color: var(--white); text-align: center; }
+
+    blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 2.5vw, 26px);
+      font-style: italic;
+      color: rgba(255,255,255,0.9);
+      max-width: 720px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    .quote-mark {
+      font-size: 80px;
+      color: var(--gold);
+      line-height: 0.5;
+      display: block;
+      margin-bottom: 24px;
+      font-family: Georgia, serif;
+    }
+
+    .testimonial-author {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    .testimonial-role {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--navy);
+      padding: 64px 48px 32px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      max-width: 1200px;
+      margin: 0 auto 48px;
+    }
+
+    .footer-brand h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      text-decoration: none;
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      transition: color 0.3s;
+    }
+
+    .footer-col ul li a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+    }
+
+    .footer-motto {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--gold);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      section { padding: 64px 20px; }
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .stats-strip { gap: 32px; padding: 24px 20px; }
+      .programmes-bg section, .testimonial-section section, footer { padding-left: 20px; padding-right: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">
+      <div class="logo-emblem">K</div>
+      <span>Mohanthi's Kaumudi<br>Global School</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#programmes">Programmes</a></li>
+      <li><a href="#facilities">Facilities</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-rings">
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ Excellence · Knowledge · Character ✦</div>
+      <h1>Mohanthi's<br><span>Kaumudi</span><br>Global School</h1>
+      <p class="hero-sub">Illuminating Minds, Shaping Tomorrow</p>
+      <p>A world-class institution committed to nurturing every child's potential through holistic education, innovation, and a deep sense of values.</p>
+      <div class="hero-buttons">
+        <a href="#programmes" class="btn-primary">Explore Programmes</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat">
+      <div class="stat-number">25+</div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">3,500+</div>
+      <div class="stat-label">Students Enrolled</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">200+</div>
+      <div class="stat-label">Qualified Faculty</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">98%</div>
+      <div class="stat-label">Board Pass Rate</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about">
+    <section>
+      <div class="about-grid">
+        <div class="about-visual">
+          <span class="about-icon">🏛️</span>
+          <h3>Our Vision</h3>
+          <p>To be a beacon of global education — fostering critical thinkers, compassionate leaders, and responsible global citizens who make a meaningful difference in the world.</p>
+        </div>
+        <div>
+          <span class="section-tag">About Our School</span>
+          <h2 class="section-title">A Legacy of Learning &amp; Excellence</h2>
+          <p class="section-desc">Founded on the principles of knowledge, integrity, and service, Mohanthi's Kaumudi Global School has been a cornerstone of quality education for over two decades.</p>
+          <div class="values-list">
+            <div class="value-item">
+              <div class="value-icon">🌟</div>
+              <div>
+                <h4>Academic Excellence</h4>
+                <p>Rigorous curriculum designed to challenge and inspire every student to reach their highest potential.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">🤝</div>
+              <div>
+                <h4>Character Building</h4>
+                <p>We develop ethical, compassionate leaders who contribute positively to society and the global community.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">🌍</div>
+              <div>
+                <h4>Global Perspective</h4>
+                <p>Students are prepared for a connected world through international programs, languages, and cross-cultural learning.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PROGRAMMES -->
+  <div class="programmes-bg" id="programmes">
+    <section>
+      <span class="section-tag">What We Offer</span>
+      <h2 class="section-title">Academic Programmes</h2>
+      <p class="section-desc">From early childhood through senior secondary, we provide a continuum of learning tailored to every stage of development.</p>
+      <div class="programme-cards">
+        <div class="programme-card">
+          <span class="prog-icon">🌱</span>
+          <h3>Early Years (Pre-K – KG)</h3>
+          <p>Play-based learning that sparks curiosity, creativity, and a lifelong love for education.</p>
+          <span class="prog-badge">Ages 3–6</span>
+        </div>
+        <div class="programme-card">
+          <span class="prog-icon">📚</span>
+          <h3>Primary School (Grades 1–5)</h3>
+          <p>Strong foundations in literacy, numeracy, science, and arts through hands-on exploration.</p>
+          <span class="prog-badge">Ages 6–11</span>
+        </div>
+        <div class="programme-card">
+          <span class="prog-icon">🔬</span>
+          <h3>Middle School (Grades 6–8)</h3>
+          <p>STEM-integrated learning, critical thinking, and co-curricular depth to fuel growing minds.</p>
+          <span class="prog-badge">Ages 11–14</span>
+        </div>
+        <div class="programme-card">
+          <span class="prog-icon">🎓</span>
+          <h3>Senior Secondary (Grades 9–12)</h3>
+          <p>Board-aligned programmes with career guidance, competitive prep, and leadership development.</p>
+          <span class="prog-badge">Ages 14–18</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FACILITIES -->
+  <div id="facilities">
+    <section>
+      <span class="section-tag">Campus Life</span>
+      <h2 class="section-title">World-Class Facilities</h2>
+      <p class="section-desc">Our campus is designed to inspire discovery and holistic growth at every turn.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-emoji">💻</span>
+          <h3>Digital Labs</h3>
+          <p>State-of-the-art computer and STEM labs with the latest technology and tools.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">📖</span>
+          <h3>Resource Library</h3>
+          <p>A vast collection of books, journals, and digital resources to fuel curious minds.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">⚽</span>
+          <h3>Sports Complex</h3>
+          <p>Full-sized courts, fields, and an aquatics center promoting fitness and team spirit.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">🎨</span>
+          <h3>Arts Centre</h3>
+          <p>Dedicated studios for visual arts, music, dance, and drama to nurture creative talent.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">🧪</span>
+          <h3>Science Labs</h3>
+          <p>Equipped chemistry, physics, and biology laboratories for hands-on experimentation.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">🍽️</span>
+          <h3>Cafeteria</h3>
+          <p>Nutritious, hygienic meals prepared fresh daily to fuel active minds and bodies.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TESTIMONIAL -->
+  <div class="testimonial-section">
+    <section>
+      <span class="quote-mark">"</span>
+      <blockquote>Kaumudi Global School didn't just give my daughter an education — it gave her wings. The teachers here genuinely care, and it shows in every achievement she brings home.</blockquote>
+      <div class="testimonial-author">Mrs. Priya Ramanathan</div>
+      <div class="testimonial-role">Parent · Class of 2024</div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2>Mohanthi's Kaumudi Global School</h2>
+        <p>Illuminating minds and shaping the leaders of tomorrow through compassionate, world-class education since our founding.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#programmes">Programmes</a></li>
+          <li><a href="#facilities">Facilities</a></li>
+          <li><a href="#">Admissions</a></li>
+          <li><a href="#">Results</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">📍 School Campus Address</a></li>
+          <li><a href="#">📞 +91 00000 00000</a></li>
+          <li><a href="#">✉️ info@kaumudischool.edu</a></li>
+          <li><a href="#">🌐 www.kaumudischool.edu</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Mohanthi's Kaumudi Global School. All rights reserved.</p>
+      <div class="footer-motto">✦ Illuminating Minds, Shaping Tomorrow ✦</div>
+    </div>
+  </footer>
+
+</body>
+</html>
